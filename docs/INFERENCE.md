@@ -90,6 +90,26 @@ Reported in Niko1221/Strata#9802. Baseline config restored afterwards (128k, vis
 5534 MiB VRAM). Sidecar file and `mtp/rt` remain on disk but are not referenced by the installed
 config.
 
+### Strata with an external GGUF: UD-IQ4_XS
+
+Tried the community recipe (Strata + Unsloth UD-IQ4_XS) on this card through
+`strata launch --model UD-IQ4_XS --family qwen4-35b-a3b --model-path <snapshot>/UD-IQ4_XS
+--custom-label p106-iq4xs --context 128k --vision off --mtp off --tune skip --port 8081`.
+The launcher prepared `prepared/UD-IQ4_XS/trunk40-UD-IQ4_XS.gguf` and a custom pack locally and
+served the model on engine 0.1.79 CUDA 12 (`--vram-reserve-mib 512 --kv int8 --spec 2
+--max-context 131072 --kv-resident 8192`, prompt chunk 4096 -> 2048):
+
+- expert cache **1311 slots / 2.08 GiB**, borrow 520 slots, 681 MiB VRAM free, **5465 MiB** used;
+- decode: short 7.3 / 8.9 / 8.5 (median **8.5 tok/s**), long 7.1 / 8.5 (median **7.8 tok/s**);
+- cold prefill 1066: **39.7 tok/s (26.8 s)**;
+- expert-cache hit rate 53-66% during decode.
+
+So on this 5-SM P106L the larger 4.25 bpw GGUF does **not** improve Strata decode over the native
+Compact pack (8.9 / 8.5); it only improves cold prefill (39.7 vs 32.2 tok/s). The GTX 1060 result
+(25-32 tok/s) does not transfer to 640 CUDA / 5 SM. Stock llama.cpp with the same UD-IQ4_XS file
+and MTP (`-ncmoe 38 --spec-type draft-mtp --spec-draft-n-max 1`) remains much faster at 20-21 tok/s
+decode / 29.6 tok/s cold prefill.
+
 ---
 
 ## 2. llama.cpp on the same card
