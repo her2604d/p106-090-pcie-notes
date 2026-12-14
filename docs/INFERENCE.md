@@ -63,6 +63,33 @@ Notes:
   BF16 (3.69% sure-word flips, KL 0.213); Balanced 96.8% / 0.13% / 0.027; Ultra
   97.6% / 0.04% / 0.013 (36 prompts).
 
+### Strata MTP sidecar on 6 GB
+
+The HF card lists `Qwen4-35B-A3B-MTP.strata` (375,226,368 bytes, sha256
+`33251c4b0d37c7f1daae070c85d27636310a097a7353f5595f6e9114a4632248`). In Terminal 0.2.31
+a plain `strata launch ... --mtp on` does not use it on this install:
+
+- without the sidecar file next to `Compact.gguf`, the launcher records `mtp: on` in
+  `choices.json` but leaves `drafting: off`, no `qwen4_mtp` key, no download, engine argv
+  unchanged (`--spec 2` only);
+- with the raw `.strata` file next to `Compact.gguf`, the config gets
+  `qwen4_mtp: .../Qwen4-35B-A3B-MTP.strata` and `qwen4_mtp_mode: on`, but the server treats
+  the config as main-converted and expects the converted runtime folder `mtp/rt` -
+  `mtp_files_missing(main=True)` returns `.../dense.bin`, the start prints "the draft layer is
+  not complete on this computer" and drops `--mtp` (engine log `+0 MiB for the draft head`,
+  decode 8.7 / 8.4 tok/s, i.e. baseline);
+- manual conversion works:
+  `tools/qwen4_mtp_strata_rt.py --strata .../Qwen4-35B-A3B-MTP.strata --out .../main/compact/mtp/rt`
+  and `qwen4_mtp = .../main/compact/mtp/rt` -> engine starts with `--mtp .../mtp/rt --spec 2`,
+  log `strata mtp: draft layer loaded (Q4S .strata), 391 MiB of VRAM`, drafts accepted 57/70;
+  - 128k + `--vision on`: launch fails rc=6 (cache 325 slots, prefill buffers do not fit);
+  - 32k + `--vision off`: works, 1109 cache slots, VRAM 5496 MiB, decode 9.6 short / 9.4 long
+    tok/s, cold prefill 1066 46.4 tok/s (23.0 s).
+
+Reported in Niko1221/Strata#9802. Baseline config restored afterwards (128k, vision on, no MTP,
+5534 MiB VRAM). Sidecar file and `mtp/rt` remain on disk but are not referenced by the installed
+config.
+
 ---
 
 ## 2. llama.cpp on the same card
