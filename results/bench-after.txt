@@ -1,0 +1,9 @@
+# P106L / P106-090, 256 MiB pinned, 5 runs
+# command: python3 gen2/bench_pcie.py 256 5
+# date: 2026-12-14T17:46:27+01:00
+
+GPU: NVIDIA P106-090
+buffer: 256 MiB pinned, runs: 5
+H2D : median  0.399 GB/s   max  0.399   all 0.399, 0.399, 0.399, 0.399, 0.399
+D2H : median  0.419 GB/s   max  0.419   all 0.419, 0.419, 0.419, 0.419, 0.419
+VRAM memset (sanity):   171.1 GB/s

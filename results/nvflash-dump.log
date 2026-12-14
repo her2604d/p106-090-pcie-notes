@@ -1,0 +1,161 @@
+=== 2026-12-14T17:27:17+01:00 ===
+BDF=0000:01:00.0
+== initial modules ==
+nvidia              111689728  1
+nvidia unloaded
+== nvflash --save /var/lib/p106-vbios/p106-090-20261214-172718.rom ==
+NVIDIA Firmware Update Utility (Version 5.867.0)
+Copyright (C) 1993-2024, NVIDIA Corporation. All rights reserved.
+
+
+ERROR: A system restart might be required before running the utility.
+ Nvflash CPU side error Code:2Error Message: Falcon In HALT or STOP state, abort uCode command issuing process.
+nvflash exit=2
+== modules after reload ==
+nvidia_uvm           2441216  0
+nvidia_drm            155648  0
+nvidia_modeset       1937408  1 nvidia_drm
+nvidia              111689728  3 nvidia_uvm,nvidia_drm,nvidia_modeset
+ERROR: no dump file produced
+=== done ===
+=== 2026-12-14T17:34:02+01:00 boot c98f3c36-447f-46d6-9f2d-b2730bf9281c ===
+BDF=0000:01:00.0
+driver is not loaded (driverless boot)
+attempt 1
+== nvflash -i 0 --save /var/lib/p106-vbios/p106-090-20261214-173402.rom ==
+NVIDIA Firmware Update Utility (Version 5.867.0)
+Copyright (C) 1993-2024, NVIDIA Corporation. All rights reserved.
+
+Reading EEPROM (this operation may take up to 30 seconds)
+
+                                                          Build GUID            : 52BCABEE456D4DF7B85905113A6C966E
+Build Number          : 22320365
+IFR Subsystem ID      : 0000-0000
+Subsystem Vendor ID   : 0x0000
+Subsystem ID          : 0x0000
+Version               : 86.06.5B.00.0A
+Image Hash            : 0A9F2AC615B171A99BF7F2E3C926F59C
+Hierarchy ID          : Normal Board
+Build Date            : 06/16/17
+Modification Date     : 07/14/17
+UEFI Version          : 0x30009 ( x64 )
+UEFI Variant ID       : 0x0000000000000007 ( GP1xx )
+UEFI Signer(s)        : Microsoft Corporation UEFI CA 2011
+XUSB-FW Version ID    : N/A
+XUSB-FW Build Time    : N/A
+InfoROM Version       : G001.0000.01.04
+InfoROM Backup        : Not Present
+License Placeholder   : Not Present
+GPU Mode              : N/A
+CEC OTA-signed Blob   : Not Present
+
+nvflash exit=0
+size=262656 bytes
+== successful dump ==
+884b7bfdd7eebf859330656608e4bde456713e39dfb8367e3420a9899186698f  /var/lib/p106-vbios/p106-090-20261214-173402.rom
+Version 86.06.5B.00.0A 
+== mkinitcpio -P (restore normal initramfs) ==
+==> Building image from preset: /etc/mkinitcpio.d/linux-cachyos-lts.preset: 'default'
+==> Using default configuration file: '/etc/mkinitcpio.conf'
+  -> -k /boot/vmlinuz-linux-cachyos-lts -g /boot/initramfs-linux-cachyos-lts.img
+==> Starting build: '6.18.67-1-cachyos-lts'
+  -> Running build hook: [base]
+  -> Running build hook: [systemd]
+  -> Running build hook: [autodetect]
+  -> Running build hook: [microcode]
+  -> Running build hook: [modconf]
+  -> Running build hook: [block]
+  -> Running build hook: [keyboard]
+  -> Running build hook: [sd-vconsole]
+  -> Running build hook: [plymouth]
+  -> Running build hook: [filesystems]
+  -> Running build hook: [fsck]
+==> Generating module dependencies
+==> Creating zstd-compressed initcpio image: '/boot/initramfs-linux-cachyos-lts.img'
+  -> Early uncompressed CPIO image generation successful
+==> Initcpio image generation successful
+==> Building image from preset: /etc/mkinitcpio.d/linux-cachyos.preset: 'default'
+==> Using default configuration file: '/etc/mkinitcpio.conf'
+  -> -k /boot/vmlinuz-linux-cachyos -g /boot/initramfs-linux-cachyos.img
+==> Starting build: '7.3.8-1-cachyos'
+  -> Running build hook: [base]
+  -> Running build hook: [systemd]
+  -> Running build hook: [autodetect]
+  -> Running build hook: [microcode]
+  -> Running build hook: [modconf]
+  -> Running build hook: [block]
+  -> Running build hook: [keyboard]
+  -> Running build hook: [sd-vconsole]
+  -> Running build hook: [plymouth]
+  -> Running build hook: [filesystems]
+  -> Running build hook: [fsck]
+==> Generating module dependencies
+==> Creating zstd-compressed initcpio image: '/boot/initramfs-linux-cachyos.img'
+  -> Early uncompressed CPIO image generation successful
+==> Initcpio image generation successful
+==> WARNING: This does not update Limine boot entries.
+    Use 'limine-mkinitcpio' or 'limine-update' instead.
+Building initramfs for linux-cachyos-lts (6.18.67-1-cachyos-lts)
+==> Starting build: '6.18.67-1-cachyos-lts'
+  -> Running build hook: [base]
+  -> Running build hook: [systemd]
+  -> Running build hook: [autodetect]
+  -> Running build hook: [microcode]
+  -> Running build hook: [modconf]
+  -> Running build hook: [block]
+  -> Running build hook: [keyboard]
+  -> Running build hook: [sd-vconsole]
+  -> Running build hook: [plymouth]
+  -> Running build hook: [filesystems]
+  -> Running build hook: [fsck]
+==> Generating module dependencies
+==> Creating zstd-compressed initcpio image: '/tmp/limine-mkinitcpio.oB31Nh/initramfs'
+  -> Early uncompressed CPIO image generation successful
+==> Initcpio image generation successful
+Copied: /tmp/limine-mkinitcpio.oB31Nh/initramfs -> /boot/9575ecf303364f7999dca2c632ee6a7d/linux-cachyos-lts/initramfs
+Updated: /boot/limine.conf
+Building initramfs for linux-cachyos-bc250 (7.3.8-1.490-cachyos-bc250)
+==> Starting build: '7.3.8-1.490-cachyos-bc250'
+  -> Running build hook: [base]
+  -> Running build hook: [systemd]
+  -> Running build hook: [autodetect]
+  -> Running build hook: [microcode]
+  -> Running build hook: [modconf]
+  -> Running build hook: [block]
+  -> Running build hook: [keyboard]
+  -> Running build hook: [sd-vconsole]
+  -> Running build hook: [plymouth]
+  -> Running build hook: [filesystems]
+  -> Running build hook: [fsck]
+==> Generating module dependencies
+==> Creating zstd-compressed initcpio image: '/tmp/limine-mkinitcpio.oB31Nh/initramfs'
+  -> Early uncompressed CPIO image generation successful
+==> Initcpio image generation successful
+Copied: /tmp/limine-mkinitcpio.oB31Nh/initramfs -> /boot/9575ecf303364f7999dca2c632ee6a7d/linux-cachyos-bc250/initramfs
+Updated: /boot/limine.conf
+Building initramfs for linux-cachyos (7.3.8-1-cachyos)
+==> Starting build: '7.3.8-1-cachyos'
+  -> Running build hook: [base]
+  -> Running build hook: [systemd]
+  -> Running build hook: [autodetect]
+  -> Running build hook: [microcode]
+  -> Running build hook: [modconf]
+  -> Running build hook: [block]
+  -> Running build hook: [keyboard]
+  -> Running build hook: [sd-vconsole]
+  -> Running build hook: [plymouth]
+  -> Running build hook: [filesystems]
+  -> Running build hook: [fsck]
+==> Generating module dependencies
+==> Creating zstd-compressed initcpio image: '/tmp/limine-mkinitcpio.oB31Nh/initramfs'
+  -> Early uncompressed CPIO image generation successful
+==> Initcpio image generation successful
+Copied: /tmp/limine-mkinitcpio.oB31Nh/initramfs -> /boot/9575ecf303364f7999dca2c632ee6a7d/linux-cachyos/initramfs
+Updated: /boot/limine.conf
+== modules after reload ==
+nvidia_uvm           2441216  0
+nvidia_drm            155648  0
+nvidia_modeset       1937408  1 nvidia_drm
+nvidia              111689728  3 nvidia_uvm,nvidia_drm,nvidia_modeset
+OK
+=== done ===

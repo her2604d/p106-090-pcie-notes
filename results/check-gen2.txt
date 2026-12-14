@@ -1,0 +1,28 @@
+# read-only link status
+# command: ./gen2/check_gen2.sh
+# date: 2026-12-14T17:46:27+01:00
+
+== date ==
+lun 14 dic 2026 17:46:27 CET
+== kernel / driver ==
+7.3.8-1-cachyos
+NVRM version: NVIDIA UNIX x86_64 Kernel Module  580.196.07  Wed Oct  7 19:57:28 UTC 2026
+
+== BDF ==
+  0000:01:00.0
+
+== registry dwords ==
+RegistryDwords: "RmForceEnableGen2=1;RMPcieLinkSpeed=0x1"
+
+== sysfs link ==
+  current_link_speed   2.5 GT/s PCIe
+  current_link_width   2
+  max_link_speed       2.5 GT/s PCIe
+  max_link_width       4
+
+== nvidia-smi ==
+NVIDIA P106-090, 1, 2, 2, 4
+
+(lspci -vv / setpci / BAR0 skipped: run with sudo for the full picture)
+
+RESULT: 2.5 GT/s PCIe x2 — Gen1 (the driver may still allow Gen2)

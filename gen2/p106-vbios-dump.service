@@ -1,0 +1,17 @@
+[Unit]
+Description=Dump P106L/P106-090 VBIOS before the graphical session
+Documentation=https://github.com/her2604d/p106-090-pcie-notes/blob/main/docs/vbios.md
+DefaultDependencies=no
+After=systemd-modules-load.service local-fs.target systemd-udevd.service
+Before=display-manager.service
+ConditionPathExists=!/var/lib/p106-vbios/.done
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/p106-vbios-dump.sh
+TimeoutStartSec=300
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
