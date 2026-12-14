@@ -12,6 +12,11 @@ A driverless-boot VBIOS dump later identified the card as a stock **P106L 6 GB**
 (P106-90 6 GB) sample, not a reflashed 3 GB card. See
 [`docs/vbios.md`](docs/vbios.md).
 
+Measured local-LLM inference on the same card (Qwen4-35B-A3B: Strata Compact
+8.9 tok/s decode / 32 tok/s prefill; optimized llama.cpp with UD-IQ4_XS +
+MTP `n-max 1` + `-ncmoe 38`: 20–21 tok/s decode, 29.6 tok/s cold prefill) is in
+[`docs/INFERENCE.md`](docs/INFERENCE.md).
+
 ## Card identity
 
 `nvidia-smi` reports `P106-090`, 6 GiB, 5 SM / 640 CUDA. That initially looks
@@ -156,6 +161,7 @@ reboot.
 | Path | Purpose |
 |---|---|
 | `docs/vbios.md` | VBIOS dump result, identification, driverless nvflash procedure |
+| `docs/INFERENCE.md` | Qwen4-35B-A3B inference on this card: Strata Compact results, optimized llama.cpp config (IQ4_XS, MTP, ncmoe, context), links |
 | `docs/disclaimer.md` | scope and safety notes |
 | `gen2/p104-gen2.conf` | the modprobe config with the registry dwords |
 | `gen2/try_gen2.sh` | install / revert the config, rebuild initramfs, `--dry-run` |
