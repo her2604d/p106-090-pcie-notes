@@ -10,7 +10,9 @@
 - Added the one-shot VBIOS dump tooling:
   `gen2/vbios-dump.sh`, `gen2/p106-vbios-dump.service`,
   `gen2/install-vbios-dump.sh`.
-- Added `docs/disclaimer.md` and a syntax-check GitHub Actions workflow.
+- Added `docs/disclaimer.md` and a local syntax-check script `ci/check.sh`
+  (the GitHub Actions workflow is not included: pushing it requires a token
+  with the `workflow` scope).
 - Reproduced the link result after a cold boot: H2D 0.399 GB/s, D2H 0.419 GB/s,
   VRAM 171.9 GB/s.
 

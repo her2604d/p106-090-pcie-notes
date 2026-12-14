@@ -167,6 +167,8 @@ reboot.
 | `gen2/p106-vbios-dump.service` | systemd unit that runs the dump before the desktop |
 | `gen2/install-vbios-dump.sh` | installs nvflash, the dump script and the unit |
 | `results/` | raw benchmark, link status, VBIOS hashes and nvflash log |
+| `ci/check.sh` | local bash/python syntax checks |
+| `CHANGELOG.md` | version history |
 
 The BDF is auto-detected by PCI ID `10de:1c09`; override with `BDF=...` if
 needed.
